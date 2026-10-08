@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BrainOn — hors ligne</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1017;color:#eef1f5;font:16px/1.6 system-ui,sans-serif;text-align:center}
+.c{max-width:420px;padding:24px}h1{font-size:1.5rem;margin:.2em 0}.a{color:#8ea0ff}button{margin-top:18px;background:#2b3f9e;color:#fff;border:0;border-radius:10px;padding:11px 20px;font:600 1rem system-ui;cursor:pointer}p{color:#c3ccd6}</style></head>
+<body><div class="c"><div style="font-size:2.6rem">📡</div><h1>Brain<span class="a">On</span></h1><p>Pas de connexion internet pour l'instant. BrainOn se rouvrira dès que la connexion revient ; tes données restent en sécurité sur ton compte.</p>
+<button id="r">Réessayer</button><p style="font-size:.85rem;margin-top:14px">Nouvel essai automatique toutes les 10 secondes.</p></div>
+<script>var u=new URLSearchParams(location.search).get('retour')||'https://brainon-app.vercel.app/';function go(){location.href=u}document.getElementById('r').onclick=go;window.addEventListener('online',go);setInterval(function(){if(navigator.onLine)go()},10000);</script></body></html>

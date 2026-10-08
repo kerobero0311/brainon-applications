@@ -1,0 +1,98 @@
+{
+  "name": "brainon",
+  "productName": "BrainOn",
+  "version": "1.0.0",
+  "description": "BrainOn — second cerveau : fiches, révisions, habitudes, journal",
+  "author": "Antoine Vieillot",
+  "license": "UNLICENSED",
+  "homepage": "https://brainon-app.vercel.app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.vercel.brainon",
+    "productName": "BrainOn",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "offline.html",
+      "build/icon.png"
+    ],
+    "artifactName": "BrainOn-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "artifactName": "BrainOn-Windows-installation.${ext}",
+      "shortcutName": "BrainOn"
+    },
+    "portable": {
+      "artifactName": "BrainOn-Windows-portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "identity": null,
+      "artifactName": "BrainOn-macOS.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "maintainer": "Antoine Vieillot <kerobero0311@users.noreply.github.com>",
+      "artifactName": "BrainOn-Linux.${ext}"
+    },
+    "publish": null
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kerobero0311/brainon-apps.git"
+  }
+}
