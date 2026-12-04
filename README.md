@@ -1,6 +1,6 @@
 # BrainOn — applications
 
-Applications natives de BrainOn https://brainon-app.vercel.app :
+Applications natives de BrainOn (https://brainon.fr ; les applications ouvrent https://brainon-app.vercel.app, qui redirige vers brainon.fr) :
 Windows (.exe installable ou portable), macOS (.dmg universel), Linux (AppImage, .deb) et Android (.apk).
 
 Les paquets sont construits automatiquement par GitHub Actions à chaque étiquette `v*`
@@ -12,3 +12,9 @@ Liens stables : `https://github.com/kerobero0311/brainon-apps/releases/latest/do
 - iPhone / iPad : application web installable (Safari → Partager → Sur l'écran d'accueil).
 
 Nouvelle version : modifier `version` dans `package.json`, puis `git tag v1.0.1 && git push --tags`.
+
+## État au 04/12/2026
+
+- Dépôt public : https://github.com/kerobero0311/brainon-apps (branche `main`).
+- Publication : `Claude\Lanceurs\BRAINON_TOUT_PUBLIER.bat`, qui appelle `PUBLIER_APPLICATIONS.bat` après la mise en production du site.
+- Site BrainOn : dossier voisin `Projects\brainon-app` (Vercel + Supabase).
