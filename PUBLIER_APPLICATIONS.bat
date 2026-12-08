@@ -1,5 +1,5 @@
 @echo off
-rem Publie le code de l'application BrainOn sur GitHub (dépôt public kerobero0311/brainon-apps).
+rem Publie le code de l'application BrainOn sur GitHub (dépôt public kerobero0311/brainon-applications).
 rem GitHub Actions construit alors Windows (.exe), macOS (.dmg), Linux (AppImage, .deb) et Android (.apk)
 rem et les met en téléchargement dans les « Releases ». Relançable sans risque.
 setlocal EnableExtensions
@@ -16,7 +16,7 @@ if not exist ".git" (git init -b main >nul & echo  dépôt Git créé.)
 git add -A
 git commit -m "BrainOn : applications de bureau et Android" >nul 2>&1 && echo  modifications enregistrées. || echo  rien de nouveau à enregistrer.
 git remote get-url origin >nul 2>&1 || (
-  call gh repo view kerobero0311/brainon-apps >nul 2>&1 && git remote add origin https://github.com/kerobero0311/brainon-apps.git || call gh repo create kerobero0311/brainon-apps --public --description "Applications BrainOn (Windows, macOS, Linux, Android)" --source . --remote origin
+  call gh repo view kerobero0311/brainon-applications >nul 2>&1 && git remote add origin https://github.com/kerobero0311/brainon-applications.git || call gh repo create kerobero0311/brainon-applications --public --description "Applications BrainOn (Windows, macOS, Linux, Android)" --source . --remote origin
 )
 git push -u origin main || (echo  [ERREUR] envoi impossible. & pause & exit /b 1)
 for /f "usebackq delims=" %%v in (`node -p "require('./package.json').version"`) do set "VER=v%%v"
@@ -24,8 +24,8 @@ git rev-parse "%VER%" >nul 2>&1 || git tag "%VER%"
 git push origin "%VER%" 2>nul
 echo.
 echo  [OK] Code envoyé, version %VER%. GitHub construit les applications (15 à 25 min) :
-echo       https://github.com/kerobero0311/brainon-apps/actions
-echo  Téléchargements ensuite : https://github.com/kerobero0311/brainon-apps/releases/latest
-start "" "https://github.com/kerobero0311/brainon-apps/actions"
+echo       https://github.com/kerobero0311/brainon-applications/actions
+echo  Téléchargements ensuite : https://github.com/kerobero0311/brainon-applications/releases/latest
+start "" "https://github.com/kerobero0311/brainon-applications/actions"
 pause
 endlocal
