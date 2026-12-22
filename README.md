@@ -16,5 +16,5 @@ Nouvelle version : modifier `version` dans `package.json`, puis `git tag v1.0.1 
 ## État au 04/12/2026
 
 - Dépôt public : https://github.com/kerobero0311/brainon-applications (branche `main`).
-- Publication : `Claude\Lanceurs\BRAINON_TOUT_PUBLIER.bat`, qui appelle `PUBLIER_APPLICATIONS.bat` après la mise en production du site.
+- Publication : `BRAINON_TOUT_PUBLIER.bat`, qui appelle `PUBLIER_APPLICATIONS.bat` après la mise en production du site.
 - Site BrainOn : dossier voisin `Projects\brainon-app` (Vercel + Supabase).
